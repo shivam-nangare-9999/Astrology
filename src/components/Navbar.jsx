@@ -6,30 +6,28 @@ export default function Navbar() {
 
   const navLinks = [
     { label: 'Home', href: '#home' },
-    { label: 'About Us', href: '#about' },
+    { label: 'About', href: '#about' },
     { label: 'Services', href: '#services' },
     { label: 'Clients', href: '#clients' },
     { label: 'Gallery', href: '#gallery' },
-    { label: 'Contact Us', href: '#contact' },
+    { label: 'Contact', href: '#contact' },
   ];
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-white/90 border-b border-amber-100 shadow-sm transition-all duration-300">
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-obsidian-950/90 border-b border-gold-500/15 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Brand Logo & Name */}
           <a href="#home" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-full bg-gradient-fire p-0.5 shadow-md group-hover:scale-105 transition-transform">
-              <div className="w-full h-full bg-[#FFFDF9] rounded-full flex items-center justify-center border border-amber-200">
-                <span className="font-serif text-2xl font-bold text-vermillion-700 select-none">ॐ</span>
-              </div>
+            <div className="w-10 h-10 rounded-full border border-gold-400/60 bg-obsidian-900 flex items-center justify-center group-hover:border-gold-300 transition-colors">
+              <span className="font-serif text-xl font-semibold text-gold-300 select-none">ॐ</span>
             </div>
             <div>
-              <span className="font-serif text-lg sm:text-xl font-bold tracking-wider text-vermillion-700 block uppercase leading-tight">
+              <span className="font-serif text-lg sm:text-xl font-semibold tracking-wider text-sand-50 block leading-tight">
                 Shiv Shakti
               </span>
-              <span className="text-[10px] sm:text-xs font-semibold tracking-widest text-amber-700 uppercase block">
-                Yagya Anushthan Jyotish
+              <span className="text-[9px] sm:text-[10px] font-medium tracking-[0.22em] text-gold-400 uppercase block">
+                Yagya · Anushthan · Jyotish
               </span>
             </div>
           </a>
@@ -40,16 +38,16 @@ export default function Navbar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-stone-700 hover:text-vermillion-700 font-medium text-sm lg:text-base tracking-wide transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-vermillion-600 hover:after:w-full after:transition-all after:duration-300"
+                className="text-sand-200/80 hover:text-gold-300 font-medium text-xs tracking-[0.16em] uppercase transition-colors"
               >
                 {link.label}
               </a>
             ))}
             <a
               href="#contact"
-              className="ml-2 inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-fire hover:shadow-lg hover:shadow-orange-500/25 transition-all transform hover:-translate-y-0.5"
+              className="ml-2 inline-flex items-center justify-center px-5 py-2.5 border border-gold-400/70 text-xs font-semibold tracking-[0.15em] uppercase text-gold-300 hover:bg-gold-400 hover:text-obsidian-950 transition-all"
             >
-              Consult Now
+              Book Consultation
             </a>
           </nav>
 
@@ -57,10 +55,10 @@ export default function Navbar() {
           <div className="md:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-stone-700 hover:text-vermillion-700 hover:bg-amber-50 focus:outline-none"
+              className="p-2 text-sand-100 hover:text-gold-300 focus:outline-none"
               aria-label="Toggle Navigation"
             >
-              {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
@@ -68,13 +66,13 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 border-b border-amber-100 px-4 pt-3 pb-6 space-y-3 shadow-xl animate-fadeIn">
+        <div className="md:hidden bg-obsidian-900/95 border-b border-gold-500/20 px-4 pt-3 pb-6 space-y-2">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:text-vermillion-700 hover:bg-amber-50/70"
+              className="block px-3 py-2 text-xs tracking-[0.16em] uppercase font-medium text-sand-200 hover:text-gold-300"
             >
               {link.label}
             </a>
@@ -82,9 +80,9 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-center mt-4 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-fire shadow-md"
+            className="block text-center mt-4 px-5 py-2.5 border border-gold-400/70 text-xs font-semibold tracking-[0.15em] uppercase text-gold-300 hover:bg-gold-400 hover:text-obsidian-950 transition-all"
           >
-            Consult Now
+            Book Consultation
           </a>
         </div>
       )}

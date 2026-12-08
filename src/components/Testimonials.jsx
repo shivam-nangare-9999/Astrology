@@ -39,7 +39,6 @@ export default function Testimonials() {
     },
   ];
 
-  // Auto rotate every 6 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % reviews.length);
@@ -58,85 +57,81 @@ export default function Testimonials() {
   const current = reviews[currentIndex];
 
   return (
-    <section id="clients" className="py-20 lg:py-28 bg-[#FFF9F0]/60 relative overflow-hidden">
+    <section id="clients" className="py-20 lg:py-28 bg-cream-glow text-obsidian-900 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <span className="text-xs sm:text-sm font-bold tracking-widest text-vermillion-700 uppercase block mb-3">
-            Our Clients
+        <div className="max-w-2xl mx-auto text-center mb-14">
+          <span className="text-xs font-semibold tracking-[0.24em] text-gold-600 uppercase block mb-3">
+            Testimonials
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 leading-tight mb-4">
-            Families who <span className="text-gradient-fire">trust us</span>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-obsidian-900 leading-tight mb-3">
+            Real Stories.{' '}
+            <span className="italic font-medium text-gold-600">Real Transformations.</span>
           </h2>
-          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white border border-amber-200 text-xs sm:text-sm font-medium text-amber-900 shadow-sm">
-            <span className="font-semibold text-vermillion-700">5000 +</span> Clients Served
-            <span className="text-stone-300">|</span>
-            <span className="font-semibold text-vermillion-700">12 +</span> Cities Reached
-          </div>
+          <p className="text-obsidian-800/75 text-sm sm:text-base">
+            Trusted by 5000+ families across 12+ cities.
+          </p>
         </div>
 
-        {/* Testimonial Card */}
+        {/* Clean Editorial Testimonial Card */}
         <div className="max-w-3xl mx-auto">
-          <div className="relative bg-white rounded-3xl p-8 sm:p-12 border border-amber-100 shadow-xl shadow-amber-900/5 transition-all">
-            {/* Big Decorative Quote */}
-            <Quote className="absolute top-6 right-8 text-amber-100 w-16 h-16 pointer-events-none" />
+          <div className="relative bg-sand-50 p-8 sm:p-12 border border-gold-500/30 shadow-sm">
+            <Quote className="absolute top-6 right-8 text-gold-500/20 w-14 h-14 pointer-events-none" />
 
             {/* Stars */}
             <div className="flex items-center gap-1 mb-6">
               {Array.from({ length: current.rating }).map((_, i) => (
-                <Star key={i} size={20} className="fill-amber-400 text-amber-400" />
+                <Star key={i} size={18} className="fill-gold-500 text-gold-500" />
               ))}
             </div>
 
-            {/* Review text */}
-            <p className="font-serif text-xl sm:text-2xl text-stone-800 leading-relaxed italic mb-8 min-h-[96px]">
-              "{current.review}"
+            {/* Review Text */}
+            <p className="font-serif text-xl sm:text-2xl text-obsidian-900 leading-relaxed italic mb-8 min-h-[96px]">
+              &ldquo;{current.review}&rdquo;
             </p>
 
-            {/* Client Info & Controls */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-amber-100">
+            {/* Client Info & Arrows */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-gold-500/20">
               <div>
-                <h4 className="font-serif text-lg font-bold text-stone-900">
+                <h4 className="font-serif text-lg font-semibold text-obsidian-900">
                   {current.name}
                 </h4>
-                <p className="text-xs sm:text-sm text-stone-500">
-                  {current.city} · <span className="text-vermillion-700 font-medium">{current.service}</span>
+                <p className="text-xs sm:text-sm text-obsidian-800/70">
+                  {current.city} · <span className="text-gold-600 font-medium">{current.service}</span>
                 </p>
               </div>
 
-              {/* Navigation Arrows */}
               <div className="flex items-center gap-2">
                 <button
                   onClick={prevReview}
                   aria-label="Previous review"
-                  className="w-10 h-10 rounded-full border border-amber-200 flex items-center justify-center text-stone-600 hover:text-vermillion-700 hover:bg-amber-50 transition-colors"
+                  className="w-10 h-10 border border-obsidian-900/25 flex items-center justify-center text-obsidian-800 hover:bg-obsidian-900 hover:text-sand-50 transition-colors"
                 >
-                  <ChevronLeft size={20} />
+                  <ChevronLeft size={18} />
                 </button>
                 <button
                   onClick={nextReview}
                   aria-label="Next review"
-                  className="w-10 h-10 rounded-full border border-amber-200 flex items-center justify-center text-stone-600 hover:text-vermillion-700 hover:bg-amber-50 transition-colors"
+                  className="w-10 h-10 border border-obsidian-900/25 flex items-center justify-center text-obsidian-800 hover:bg-obsidian-900 hover:text-sand-50 transition-colors"
                 >
-                  <ChevronRight size={20} />
+                  <ChevronRight size={18} />
                 </button>
               </div>
             </div>
           </div>
 
           {/* Pagination Dots */}
-          <div className="flex justify-center items-center gap-2.5 mt-8">
+          <div className="flex justify-center items-center gap-2.5 mt-7">
             {reviews.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
                 aria-label={`Go to review ${idx + 1}`}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  currentIndex === idx
-                    ? 'w-8 bg-vermillion-600'
-                    : 'w-2.5 bg-amber-200 hover:bg-amber-300'
-                }`}
+                className={`h-1.5 transition-all duration-300 ${currentIndex === idx
+                  ? 'w-8 bg-gold-600'
+                  : 'w-2.5 bg-obsidian-900/20 hover:bg-gold-500/60'
+                  }`}
               />
             ))}
           </div>

@@ -18,7 +18,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFDF9] text-stone-800 font-sans selection:bg-amber-100 selection:text-vermillion-700">
+    <div className="min-h-screen flex flex-col bg-obsidian-950 text-sand-50 font-sans selection:bg-gold-400/30 selection:text-gold-300">
       {/* Top Navbar */}
       <Navbar />
 

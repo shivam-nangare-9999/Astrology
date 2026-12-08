@@ -1,154 +1,105 @@
 import React from 'react';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight, Award, Users, Flame, HeartHandshake } from 'lucide-react';
+import zodiacWheel from '../assets/zodiac-wheel.png';
 
-const ZODIAC_SIGNS = [
-  {
-    name: 'Aries',
-    paths: ['M0,7 L0,-2 C0,-7 -7,-7 -8,-2', 'M0,-2 C0,-7 7,-7 8,-2'],
-  },
-  {
-    name: 'Taurus',
-    paths: ['M-6,-7 C-5,-2 5,-2 6,-7'],
-    circle: { cx: 0, cy: 3, r: 4.5 },
-  },
-  {
-    name: 'Gemini',
-    paths: ['M-7,-7 Q0,-4 7,-7', 'M-7,7 Q0,4 7,7', 'M-3,-5.5 L-3,5.5', 'M3,-5.5 L3,5.5'],
-  },
-  {
-    name: 'Cancer',
-    paths: ['M-5,-4.5 C0,-7.5 5.5,-5 7,-2', 'M5,4.5 C0,7.5 -5.5,5 -7,2'],
-    circles: [
-      { cx: -3.5, cy: -2, r: 2.3 },
-      { cx: 3.5, cy: 2, r: 2.3 },
-    ],
-  },
-  {
-    name: 'Leo',
-    paths: ['M-2.2,0.5 C-1,-7.5 5.5,-7.5 5,0 C4.5,5 2.5,7 7,6'],
-    circle: { cx: -4.5, cy: 2.5, r: 2.6 },
-  },
-  {
-    name: 'Virgo',
-    paths: [
-      'M-7,5 L-7,-4 C-7,-7 -3,-7 -3,-3 L-3,5',
-      'M-3,-3 C-3,-7 1,-7 1,-3 L1,5',
-      'M1,-3 C1,-7 5,-7 5,-2 C5,2 1,5 -1,7',
-      'M2,2 C5,3 6,5 7,7',
-    ],
-  },
-  {
-    name: 'Libra',
-    paths: ['M-7,5 L7,5', 'M-7,1.5 L-3.2,1.5 A3.3,3.3 0 1,1 3.2,1.5 L7,1.5'],
-  },
-  {
-    name: 'Scorpio',
-    paths: [
-      'M-7,5 L-7,-4 C-7,-7 -3,-7 -3,-3 L-3,5',
-      'M-3,-3 C-3,-7 1,-7 1,-3 L1,5',
-      'M1,-3 C1,-7 5,-7 5,-3 L5,3 C5,6 7,6 8,3.5',
-      'M6,3.5 L8.5,3.5 L7.5,6.5',
-    ],
-  },
-  {
-    name: 'Sagittarius',
-    paths: ['M-6,6 L6,-6', 'M1,-6 L6,-6 L6,-1', 'M-4,0 L0,4'],
-  },
-  {
-    name: 'Capricorn',
-    paths: ['M-7,-5 L-3,5 L1,-5 C3,-7 6,-5 5,-1 C4,2 7,3 7,5.5 C7,7.5 4,8 3,6 C2,4 5,2 7,2'],
-  },
-  {
-    name: 'Aquarius',
-    paths: ['M-7,-2 L-4,-5 L-1,-2 L2,-5 L5,-2 L7,-4', 'M-7,4 L-4,1 L-1,4 L2,1 L5,4 L7,2'],
-  },
-  {
-    name: 'Pisces',
-    paths: ['M-5,-7 C-1,-3 -1,3 -5,7', 'M5,-7 C1,-3 1,3 5,7', 'M-6,0 L6,0'],
-  },
+const HERO_STATS = [
+  { value: '5000+', label: 'Satisfied Clients Worldwide', icon: Users },
+  { value: '15+', label: 'Years of Experience', icon: Award },
+  { value: '1200+', label: 'Poojas & Hawans Performed', icon: Flame },
+  { value: '98%', label: 'Client Satisfaction Rate', icon: HeartHandshake },
 ];
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-[#FFFDF9]">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-amber-200/30 via-orange-100/20 to-transparent rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="home" className="relative overflow-hidden bg-obsidian-900 bg-cosmic-glow">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-          {/* Left Column: Headlines & Call to Actions */}
+          
+          {/* Left Column: Clean Editorial Headline & Minimal CTA */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/80 bg-amber-50/80 text-amber-900 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 shadow-sm">
-              <Sparkles size={14} className="text-amber-600 animate-pulse" />
-              <span>Vedic Astrology · Rituals · Guidance</span>
-            </div>
+            <span className="inline-block text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-gold-400 uppercase mb-5">
+              Vedic Astrology · Rituals · Guidance
+            </span>
 
-            {/* Main Headline */}
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900 leading-[1.15] mb-6">
-              Align your life with the{' '}
-              <span className="text-gradient-fire italic font-semibold">
-                stars &amp; sacred fire
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-sand-50 leading-[1.12] mb-6">
+              Align Your Life With{' '}
+              <span className="text-gradient-gold italic font-medium block sm:inline">
+                Sacred Cosmic Wisdom.
               </span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
-              Authentic Havan, Pooja, Hasth Rekha and Vastu guidance — performed with strict adherence to ancient Vedic rituals and mantras.
+            <p className="text-base sm:text-lg text-sand-200/80 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-9 font-light">
+              Authentic Havan, Pooja, Hasth Rekha, and Vastu guidance — performed with strict adherence to timeless Vedic traditions.
             </p>
 
-            {/* Actions */}
+            {/* Minimal Outlined & Accent Actions */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <a
                 href="#contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-white bg-gradient-fire shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/35 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-3.5 border border-gold-400 bg-gold-500/10 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-gold-300 hover:bg-gold-400 hover:text-obsidian-950 transition-all"
               >
-                <span>Book a Consultation</span>
-                <ArrowRight size={18} />
+                <span>Book Your Consultation</span>
+                <ArrowRight size={16} />
               </a>
 
               <a
                 href="#services"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-semibold text-vermillion-700 bg-white border-2 border-vermillion-600/30 hover:border-vermillion-600 hover:bg-amber-50/50 transition-all transform hover:-translate-y-0.5"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 text-xs sm:text-sm font-medium tracking-[0.16em] uppercase text-sand-200/80 hover:text-gold-300 transition-colors"
               >
                 Explore Services
               </a>
             </div>
+          </div>
 
-            {/* Mini Trust Indicators */}
-            <div className="mt-10 pt-6 border-t border-amber-100 flex items-center justify-center lg:justify-start gap-8 text-xs sm:text-sm text-stone-500">
-              <div className="flex items-center gap-1.5">
-                <span className="text-vermillion-600 font-bold">✓</span> Vedic Authenticity
+          {/* Right Column: Animated Rotating Golden Zodiac Wheel */}
+          <div className="lg:col-span-5 flex justify-center items-center">
+            <div className="relative w-72 h-72 sm:w-88 sm:h-88 md:w-[400px] md:h-[400px] flex items-center justify-center">
+              {/* Soft Cosmic Nebula & Golden Aura Behind */}
+              <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-indigo-500/25 via-gold-400/20 to-purple-500/25 blur-3xl pointer-events-none" />
+
+              {/* Sweeping Luminous Golden Border Ring */}
+              <div className="zodiac-sweep-ring -inset-[2px] z-20">
+                <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[3px] w-2 h-2 rounded-full bg-[#FFFBEB] shadow-[0_0_12px_3px_rgba(254,240,138,0.95)]" />
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-vermillion-600 font-bold">✓</span> 15+ Yrs Experience
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-vermillion-600 font-bold">✓</span> 5000+ Families
-              </div>
+
+              {/* Rotating Golden Zodiac Wheel Image */}
+              <img
+                src={zodiacWheel}
+                alt="Rotating 12-sign Vedic Zodiac Wheel"
+                className="w-full h-full rounded-full object-cover animate-spin-zodiac drop-shadow-[0_0_28px_rgba(212,176,114,0.3)] select-none"
+                draggable={false}
+              />
             </div>
           </div>
 
-          {/* Right Column: Rotating Zodiac Wheel */}
-          <div className="lg:col-span-5 flex justify-center items-center">
-            <div className="relative w-72 h-72 sm:w-88 sm:h-88 md:w-96 md:h-96 flex items-center justify-center">
-              {/* Pulsing Aura Behind */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-amber-400/20 via-orange-400/20 to-red-400/20 blur-2xl animate-pulse" />
+        </div>
+      </div>
 
-              {/* Outer Slowly Rotating 12-Sign Zodiac Wheel */}
-              <svg
-                viewBox="0 0 400 400"
-                className="w-full h-full animate-spin-zodiac drop-shadow-xl select-none"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="Rotating 12-sign Zodiac Wheel"
-              >
-                {/* Warm Zodiac Band Fill */}
-                <circle cx="200" cy="200" r="184" fill="#FFF9ED" fillOpacity="0.95" />
-                <circle cx="200" cy="200" r="122" fill="#FFFDF9" />
-
-                {/* Outer Bezel Rings */}
-                <circle cx="200" cy="200" r="186" stroke="#D97706" strokeWidth="1.5" opacity="0.7" />
- 
+      {/* Minimal 4-Stat Trust Strip */}
+      <div className="border-t border-gold-500/15 bg-obsidian-950/60 backdrop-blur-sm relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {HERO_STATS.map((stat, idx) => {
+              const Icon = stat.icon;
+              return (
+                <div key={idx} className="flex items-center gap-4 justify-center lg:justify-start">
+                  <div className="w-11 h-11 rounded-full border border-gold-500/35 flex items-center justify-center text-gold-300 shrink-0">
+                    <Icon size={20} strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <div className="font-serif text-2xl sm:text-3xl font-semibold text-sand-50 leading-none">
+                      {stat.value}
+                    </div>
+                    <div className="text-xs text-sand-200/70 mt-1">
+                      {stat.label}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

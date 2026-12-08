@@ -20,7 +20,7 @@ export default function WhatsAppFloat() {
         <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-75 animate-ping -z-10" />
 
         {/* Tooltip on hover */}
-        <span className="absolute right-16 px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+        <span className="absolute right-16 px-3 py-1.5 bg-obsidian-900 border border-gold-400/30 text-sand-50 text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
           Chat with Pandit ji
         </span>
 

@@ -7,30 +7,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        parchment: {
-          50: '#FFFDF9',
-          100: '#FFF9ED',
-          200: '#FFF2DB',
-          300: '#FFE5BE',
+        obsidian: {
+          950: '#0F0A1C',
+          900: '#160F29',
+          800: '#1F1538',
+          700: '#2B1D4D',
         },
-        vermillion: {
-          500: '#EF4444',
-          600: '#DC2626',
-          700: '#C82D1C',
-          800: '#991B1B',
+        sand: {
+          50: '#FDF8F0',
+          100: '#F3E3CE',
+          200: '#E8D0B3',
         },
-        saffron: {
-          400: '#FB923C',
-          500: '#F97316',
-          600: '#EA580C',
+        gold: {
+          300: '#E7CEA0',
+          400: '#D4B072',
+          500: '#C59B57',
+          600: '#9A7234',
         },
-        amberGold: {
-          400: '#FBBF24',
-          500: '#F59E0B',
-          600: '#D97706',
-          700: '#B45309',
-        },
-        charcoalMaroon: '#1A0808',
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -55,9 +48,9 @@ export default {
         pulseSubtle: {
           '0%, 100%': { opacity: '1', transform: 'scale(1)' },
           '50%': { opacity: '0.88', transform: 'scale(1.02)' },
-        }
-      }
+        },
+      },
     },
   },
   plugins: [],
-}
+};

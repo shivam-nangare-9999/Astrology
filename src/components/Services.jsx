@@ -1,121 +1,102 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { Flame, Hand, Home, Compass, ShieldCheck, TrendingUp, ArrowUpRight } from 'lucide-react';
+import SpotlightCard from './SpotlightCard';
 
 export default function Services({ onSelectService }) {
   const services = [
     {
       title: 'Havan & Pooja',
-      symbol: 'ॐ',
-      tag: 'Sacred Ritual',
-      description: 'Authentic Havan and Pooja ceremonies performed with strict adherence to ancient Vedic rituals and mantras.',
-      highlights: ['Mahamrityunjaya Havan', 'Navagraha Shanti', 'Rudra Abhishek'],
+      icon: Flame,
+      description: 'Mahamrityunjaya Havan, Navagraha Shanti & Rudra Abhishek per authentic Vedic rituals.',
     },
     {
       title: 'Astrologer & Hasth Rekha',
-      symbol: '✋',
-      tag: 'Palmistry & Horoscope',
-      description: 'Detailed Hasth Rekha (palmistry) readings and Sakhya Shastra insights to guide your future and life decisions.',
-      highlights: ['Kundli Analysis', 'Career & Marriage Guidance', 'Hasth Rekha Reading'],
+      icon: Hand,
+      description: 'Detailed Kundli analysis, palmistry readings & career or marriage guidance.',
     },
     {
       title: 'Naam Karan & Greh Parvesh',
-      symbol: '🪔',
-      tag: 'Auspicious Beginnings',
-      description: 'Auspicious rituals to bless new beginnings, including sacred Naam Karan Puja and Greh Parvesh ceremonies.',
-      highlights: ['Shubh Muhurat Selection', 'Vastu Puja', 'Vedic Blessing Mantras'],
+      icon: Home,
+      description: 'Shubh Muhurat selection, Naam Karan Puja & Vastu-blessed Griha Pravesh.',
     },
     {
       title: 'Vastu, Numerology & Pandit',
-      symbol: '🔢',
-      tag: 'Harmonious Energy',
-      description: 'Experienced Pandit for consultations in Vastu and Numerology to align positive energies in your home and office.',
-      highlights: ['Home & Commercial Vastu', 'Name Correction', 'Lucky Numbers & Dates'],
+      icon: Compass,
+      description: 'Home & commercial Vastu alignment, name correction & lucky numbers.',
     },
     {
       title: 'Victory Over Enemies',
-      symbol: '⚔',
-      tag: 'Protection & Peace',
-      description: 'Powerful remedies and anushthan that protect you from negativity, evil eye (drishti dosha), obstacles, and opposition.',
-      highlights: ['Baglamukhi Anushthan', 'Nazar Dosh Nivaran', 'Shatru Badha Shanti'],
+      icon: ShieldCheck,
+      description: 'Baglamukhi Anushthan & Nazar Dosh Nivaran for protection and peace.',
     },
     {
       title: 'Business Growth',
-      symbol: '📈',
-      tag: 'Wealth & Prosperity',
-      description: 'Astrological guidance on auspicious timing, partnerships, and spiritual strategy to expand revenue and lasting success.',
-      highlights: ['Kuber Laxmi Pooja', 'Partnership Compatibility', 'Shop & Office Energizing'],
+      icon: TrendingUp,
+      description: 'Kuber Laxmi Pooja, auspicious timing & shop energizing for lasting success.',
     },
   ];
 
   return (
-    <section id="services" className="py-20 lg:py-28 bg-[#FFFDF9] relative">
+    <section id="services" className="py-20 lg:py-28 bg-services-cosmic text-sand-50 border-y border-gold-500/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <span className="text-xs sm:text-sm font-bold tracking-widest text-vermillion-700 uppercase block mb-3">
-            Our Services
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 leading-tight mb-6">
-            Sacred offerings for <span className="text-gradient-fire">every stage of life</span>
-          </h2>
-          <p className="text-stone-600 text-base sm:text-lg leading-relaxed">
-            Personalized Vedic ceremonies, horoscope analysis, and spiritual remedies performed with pure intentions and scriptural accuracy.
-          </p>
-        </div>
-
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, idx) => (
-            <div
-              key={idx}
-              className="group bg-white rounded-3xl p-8 border border-amber-100/90 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* Left Intro Column */}
+          <div className="lg:col-span-4">
+            <span className="text-xs font-semibold tracking-[0.24em] text-gold-400 uppercase block mb-3">
+              Services
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-sand-50 leading-tight mb-5">
+              Sacred Guidance for{' '}
+              <span className="text-gradient-gold italic font-medium">Every Chapter</span> of Life.
+            </h2>
+            <p className="text-sand-200/75 text-sm sm:text-base leading-relaxed mb-8 font-light">
+              One-on-one consultations and authentic Vedic ceremonies tailored to your family&apos;s journey and goals.
+            </p>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center px-6 py-3 border border-gold-400/70 text-xs font-semibold tracking-[0.18em] uppercase text-gold-300 hover:bg-gold-400 hover:text-obsidian-950 transition-all"
             >
-              <div>
-                {/* Header row with Symbol & Tag */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-14 h-14 rounded-2xl bg-amber-50 text-vermillion-700 border border-amber-200 flex items-center justify-center text-3xl font-serif shadow-sm group-hover:scale-110 group-hover:bg-gradient-fire group-hover:text-white transition-all duration-300">
-                    {service.symbol}
-                  </div>
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-orange-50 text-orange-800 border border-orange-200">
-                    {service.tag}
-                  </span>
-                </div>
+              Book Consultation
+            </a>
+          </div>
 
-                {/* Service Title */}
-                <h3 className="font-serif text-2xl font-bold text-stone-900 mb-3 group-hover:text-vermillion-700 transition-colors">
-                  {service.title}
-                </h3>
+          {/* Right Glassmorphic Cursor-Reactive Cards Grid */}
+          <div className="lg:col-span-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+              {services.map((service, idx) => {
+                const Icon = service.icon;
+                return (
+                  <SpotlightCard
+                    key={idx}
+                    as="a"
+                    href="#contact"
+                    onClick={() => onSelectService && onSelectService(service.title)}
+                    className="p-6"
+                  >
+                    <div>
+                      <div className="w-12 h-12 rounded-xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-gold-300 mb-6 group-hover:bg-gradient-to-br group-hover:from-amber-300 group-hover:to-amber-500 group-hover:text-obsidian-950 group-hover:border-amber-200 group-hover:shadow-[0_0_20px_rgba(251,191,36,0.45)] transition-all duration-300">
+                        <Icon size={21} strokeWidth={1.6} />
+                      </div>
+                      <h3 className="font-serif text-xl font-semibold text-sand-50 mb-2 group-hover:text-gold-300 transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="text-sand-200/70 text-xs sm:text-sm leading-relaxed font-light">
+                        {service.description}
+                      </p>
+                    </div>
 
-                {/* Description */}
-                <p className="text-stone-600 text-sm leading-relaxed mb-6">
-                  {service.description}
-                </p>
-
-                {/* Bullet Points */}
-                <ul className="space-y-2 mb-6">
-                  {service.highlights.map((item, hIdx) => (
-                    <li key={hIdx} className="flex items-center gap-2 text-xs text-stone-600">
-                      <span className="w-1.5 h-1.5 rounded-full bg-vermillion-600" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Action Link */}
-              <a
-                href="#contact"
-                onClick={() => onSelectService && onSelectService(service.title)}
-                className="mt-2 pt-4 border-t border-amber-50 flex items-center justify-between text-sm font-semibold text-vermillion-700 hover:text-orange-600 transition-colors"
-              >
-                <span>Book This Service</span>
-                <ArrowUpRight size={18} className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </a>
+                    <div className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-gold-400 group-hover:text-amber-300">
+                      <span>Book Service</span>
+                      <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
+                  </SpotlightCard>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          </div>
 
+        </div>
       </div>
     </section>
   );
