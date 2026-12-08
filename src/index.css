@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom Gradient utility classes */
+.text-gradient-fire {
+  background: linear-gradient(135deg, #DC2626 0%, #EA580C 50%, #D97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-fire {
+  background: linear-gradient(135deg, #DC2626 0%, #EA580C 50%, #D97706 100%);
+}
+
+.bg-gradient-fire-hover:hover {
+  background: linear-gradient(135deg, #B91C1C 0%, #C2410C 50%, #B45309 100%);
+}
+
+/* Custom radial background accents */
+.bg-mandala-radial {
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.15) 0%, rgba(254, 243, 199, 0.05) 50%, transparent 70%);
+}
