@@ -8,46 +8,35 @@ export default {
     extend: {
       colors: {
         obsidian: {
-          950: '#0F0A1C',
-          900: '#160F29',
-          800: '#1F1538',
-          700: '#2B1D4D',
-        },
-        sand: {
-          50: '#FDF8F0',
-          100: '#F3E3CE',
-          200: '#E8D0B3',
+          950: 'var(--bg-deep)',
+          900: 'var(--bg-deep)',
+          800: 'var(--bg-purple)',
+          700: 'var(--bg-purple-elevated)',
         },
         gold: {
-          300: '#E7CEA0',
-          400: '#D4B072',
-          500: '#C59B57',
-          600: '#9A7234',
+          300: 'var(--gold-bright)',
+          400: 'var(--gold)',
+          500: 'var(--gold)',
+          600: 'var(--gold-dim)',
+        },
+        cream: {
+          100: 'var(--text-body)',
+          200: 'var(--text-muted)',
         },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', '"Noto Sans Devanagari"', 'Georgia', 'serif'],
+        sans: ['Inter', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
       },
       animation: {
         'spin-slow': 'spin 30s linear infinite',
-        'spin-zodiac': 'spin 60s linear infinite',
-        'spin-zodiac-reverse': 'spinReverse 90s linear infinite',
+        'spin-zodiac': 'spin 24s linear infinite',
         'marquee': 'marquee 28s linear infinite',
-        'pulse-subtle': 'pulseSubtle 3s ease-in-out infinite',
       },
       keyframes: {
-        spinReverse: {
-          '0%': { transform: 'rotate(360deg)' },
-          '100%': { transform: 'rotate(0deg)' },
-        },
         marquee: {
           '0%': { transform: 'translateX(0%)' },
           '100%': { transform: 'translateX(-50%)' },
-        },
-        pulseSubtle: {
-          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-          '50%': { opacity: '0.88', transform: 'scale(1.02)' },
         },
       },
     },

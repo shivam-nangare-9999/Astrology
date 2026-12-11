@@ -23,7 +23,7 @@ export default function SpotlightCard({
     <Component
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`spotlight-card group relative rounded-2xl overflow-hidden ${className}`}
+      className={`spotlight-card group block w-full relative h-full rounded-2xl overflow-hidden ${className}`}
       {...props}
     >
       <div className="spotlight-border" aria-hidden="true" />

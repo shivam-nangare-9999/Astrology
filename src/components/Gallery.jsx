@@ -1,78 +1,47 @@
 import React from 'react';
 import SpotlightCard from './SpotlightCard';
+import Reveal from './Reveal';
+import SectionDivider from './SectionDivider';
 
-export default function Gallery() {
-  const galleryItems = [
-    {
-      symbol: 'ॐ',
-      title: 'Havan Ceremony',
-      subtitle: 'Sacred fire offerings with pure ghee & herbs',
-    },
-    {
-      symbol: '♌',
-      title: 'Kundli Reading',
-      subtitle: 'Precise planetary charts & future insights',
-    },
-    {
-      symbol: '🪔',
-      title: 'Griha Pravesh',
-      subtitle: 'Purifying new homes with divine light',
-    },
-    {
-      symbol: '✋',
-      title: 'Hasth Rekha',
-      subtitle: 'Ancient palm line analysis & guidance',
-    },
-    {
-      symbol: '☉',
-      title: 'Navagraha Pooja',
-      subtitle: 'Balancing cosmic energies of 9 grahas',
-    },
-    {
-      symbol: '卍',
-      title: 'Vastu Shanti',
-      subtitle: 'Invoking positive energy & prosperity',
-    },
-  ];
-
+export default function Gallery({ t }) {
   return (
-    <section id="gallery" className="py-20 lg:py-28 bg-cosmic-glow text-sand-50 border-t border-gold-500/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="gallery" className="py-14 sm:py-20 lg:py-24 bg-[var(--bg-gallery)] text-[var(--text-body)] border-t border-[var(--accent-border)] relative transition-colors duration-300">
+      <SectionDivider bgVar="--bg-gallery" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-2xl mx-auto text-center mb-14">
-          <span className="text-xs font-semibold tracking-[0.24em] text-gold-400 uppercase block mb-3">
-            Sacred Gallery
+        <Reveal className="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
+          <span className="text-xs font-semibold tracking-[0.22em] text-[var(--accent)] uppercase block mb-3">
+            {t.gallery.eyebrow}
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-sand-50 leading-tight mb-4">
-            A Glimpse of Our{' '}
-            <span className="text-gradient-gold italic font-medium">Sacred Work</span>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[var(--text-heading)] leading-tight mb-4">
+            {t.gallery.titleStart}{' '}
+            <span className="text-gradient-accent italic font-medium">{t.gallery.titleHighlight}</span>
           </h2>
-          <p className="text-sand-200/75 text-sm sm:text-base font-light">
-            Every ritual is a celebration of divine connection, timeless traditions, and inner peace.
+          <p className="text-[var(--text-muted)] text-sm sm:text-base font-light">
+            {t.gallery.subtitle}
           </p>
-        </div>
+        </Reveal>
 
-        {/* Glassmorphic Cursor-Reactive 3x2 Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {galleryItems.map((item, idx) => (
-            <SpotlightCard
-              key={idx}
-              className="p-8 min-h-[230px]"
-            >
-              <div className="h-full flex flex-col items-center justify-center text-center">
-                <div className="w-14 h-14 rounded-xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-3xl font-serif text-gold-300 group-hover:bg-gradient-to-br group-hover:from-amber-300 group-hover:to-amber-500 group-hover:text-obsidian-950 group-hover:border-amber-200 group-hover:shadow-[0_0_22px_rgba(251,191,36,0.45)] transition-all duration-300 mb-5">
-                  {item.symbol}
+        {/* Responsive 2-Column on Phone, 3-Column on Desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 items-stretch">
+          {t.gallery.items.map((item, idx) => (
+            <Reveal key={idx} delay={idx * 65} className="h-full">
+              <SpotlightCard className="p-4 sm:p-8 min-h-[165px] sm:min-h-[230px]">
+                <div className="h-full flex flex-col items-center justify-center text-center">
+                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-2xl sm:text-3xl font-serif text-[var(--accent-strong)] group-hover:bg-[var(--accent)] group-hover:text-[var(--btn-filled-text)] group-hover:border-[var(--accent)] group-hover:shadow-[0_0_22px_var(--btn-filled-shadow)] transition-all duration-300 mb-3.5 sm:mb-5">
+                    {item.symbol}
+                  </div>
+
+                  <h3 className="font-serif text-lg sm:text-2xl font-semibold text-[var(--text-heading)] group-hover:text-[var(--accent-strong)] transition-colors duration-300 mb-1 sm:mb-1.5 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-[var(--text-muted)] text-[11px] sm:text-sm font-light leading-snug">
+                    {item.subtitle}
+                  </p>
                 </div>
-
-                <h3 className="font-serif text-2xl font-semibold text-sand-50 group-hover:text-gold-300 transition-colors mb-1.5">
-                  {item.title}
-                </h3>
-                <p className="text-sand-200/70 text-xs sm:text-sm font-light">
-                  {item.subtitle}
-                </p>
-              </div>
-            </SpotlightCard>
+              </SpotlightCard>
+            </Reveal>
           ))}
         </div>
 
